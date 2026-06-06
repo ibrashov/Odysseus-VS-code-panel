@@ -1,0 +1,108 @@
+{
+  "name": "odysseus-panel",
+  "displayName": "Odysseus Panel",
+  "description": "Codex-style VS Code sidebar panel powered by the Odysseus AI agent.",
+  "version": "0.1.0",
+  "publisher": "anuar-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:odysseusPanel.sidebar",
+    "onCommand:odysseus.openPanel",
+    "onCommand:odysseus.applyEdit",
+    "onCommand:odysseus.runWithApproval"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "odysseus.openPanel",
+        "title": "Odysseus: Open Panel"
+      },
+      {
+        "command": "odysseus.applyEdit",
+        "title": "Odysseus: Apply Edit"
+      },
+      {
+        "command": "odysseus.runWithApproval",
+        "title": "Odysseus: Run With Approval"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "odysseus.openPanel",
+        "key": "ctrl+shift+o",
+        "when": "workbenchState != empty"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "odysseusPanel",
+          "title": "Odysseus",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "odysseusPanel": [
+        {
+          "id": "odysseusPanel.sidebar",
+          "name": "Odysseus",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Odysseus Panel",
+      "properties": {
+        "odysseusPanel.apiEndpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:7000/v1/chat/completions",
+          "description": "OpenAI-compatible Odysseus API endpoint. This extension makes no other network requests."
+        },
+        "odysseusPanel.authToken": {
+          "type": "string",
+          "default": "",
+          "description": "Optional bearer token for the configured Odysseus API endpoint."
+        },
+        "odysseusPanel.defaultModel": {
+          "type": "string",
+          "default": "odysseus-code",
+          "description": "Default model selected in the Odysseus Panel."
+        },
+        "odysseusPanel.models": {
+          "type": "array",
+          "default": [
+            "odysseus-code",
+            "odysseus-agent",
+            "odysseus-fast"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Models shown in the Odysseus Panel selector."
+        },
+        "odysseusPanel.requireApproval": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show approval prompts for agent actions. Destructive edits and commands always require a final preview."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
