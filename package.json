@@ -2,7 +2,7 @@
   "name": "odysseus-panel",
   "displayName": "Odysseus Panel",
   "description": "Codex-style VS Code sidebar panel powered by the Odysseus AI agent.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "anuar-local",
   "engines": {
     "vscode": "^1.85.0"

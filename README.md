@@ -1,4 +1,4 @@
-﻿# Odysseus Panel
+# Odysseus Panel
 
 Odysseus Panel is a VS Code extension that adds a Codex/Claude Code style sidebar panel powered by an Odysseus AI agent endpoint. It runs inside VS Code, reads workspace context, exposes local coding tools, and asks for approval before file edits, diffs, or terminal commands are applied.
 
@@ -81,7 +81,7 @@ npx @vscode/vsce package
 Install the generated VSIX:
 
 ```powershell
-code --install-extension .\odysseus-panel-0.1.0.vsix --force
+code --install-extension .\odysseus-panel-0.1.1.vsix --force
 ```
 
 Reload VS Code:
